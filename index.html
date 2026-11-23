@@ -164,6 +164,37 @@
         #mayors-crush { --game-accent: #ff9ad5; }
 
 
+        /* Mayor's Crush + Sweet side card */
+        .mc-inner { grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 3.5vw; align-items: center; padding-left: 5vw; padding-right: 5vw; }
+        .mc-main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 3vw; align-items: center; }
+        .mc-main h2 { font-size: clamp(2rem, 3.2vw, 3.2rem); }
+        .sweet-card {
+            --game-accent: #ff7fb8;
+            background: linear-gradient(160deg, rgba(255,214,236,0.14), rgba(190,230,255,0.10));
+            border: 1px solid rgba(255,160,210,0.35);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+        }
+        .sweet-art { position: relative; }
+        .sweet-art .sweet-icon { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 30%; }
+        .sweet-art .sweet-title {
+            position: absolute; left: 50%; bottom: -14%; transform: translateX(-50%);
+            width: 66%; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.45));
+        }
+        .sweet-body { padding: 13% 22px 24px; }
+        .sweet-body h3 { font-size: 1.45rem; line-height: 1.2; color: #fff; margin-bottom: 10px; }
+        .sweet-desc { color: #d6d6d6; font-size: 0.95rem; margin-bottom: 16px; }
+        .sweet-card .chips { margin-bottom: 18px; }
+        .sweet-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+        .sweet-actions .btn { padding: 11px 20px; }
+        .sweet-stores { display: flex; gap: 10px; opacity: 0.45; filter: grayscale(1); }
+        .sweet-stores img { height: 36px; width: auto; }
+        .sweet-soon { font-size: 0.78rem; color: #aaa; letter-spacing: 0.5px; }
+        @media (max-width: 1300px) {
+            .mc-main { grid-template-columns: 1fr; gap: 30px; }
+        }
+
         /* --- Contact --- */
         .section { padding: 120px 12vw; border-top: 1px solid #151515; }
         .section-title {
@@ -233,6 +264,8 @@
             .game { min-height: 0; }
             .game-inner { grid-template-columns: 1fr; padding: 70px 16px; gap: 34px; }
             .game.reverse .game-media { order: 0; }
+            .mc-inner { grid-template-columns: 1fr; }
+            .sweet-card { max-width: 420px; }
             .game::after, .game.reverse::after { background: rgba(5,5,5,0.78); }
             .section { padding: 80px 16px; }
             footer { padding: 40px 16px; }
@@ -323,7 +356,8 @@
     <!-- 03 Mayor's Crush -->
     <section id="mayors-crush" class="game">
         <div class="game-bg" style="background-image:url('img/mayors-crush-header.jpg')"></div>
-        <div class="game-inner">
+        <div class="game-inner mc-inner">
+          <div class="mc-main">
             <div class="game-media reveal">
                 <img src="img/mayors-crush-header.jpg" alt="Mayor's Crush 로고와 노을 진 도시 앞의 두 시장" data-i18n-alt="mcAlt" width="1920" height="1080" loading="lazy">
             </div>
@@ -344,6 +378,29 @@
                     <a class="btn" href="mayors-crush/" data-i18n="playWeb">웹에서 플레이 →</a>
                 </div>
             </div>
+          </div>
+
+            <!-- Mayor's Crush in Sweet (12+) -->
+            <aside id="mayors-crush-sweet" class="sweet-card reveal">
+                <div class="sweet-art">
+                    <img class="sweet-icon" src="img/mayors-crush-sweet-icon.jpg" alt="시장님의 썸 Sweet의 두 주인공이 하트를 든 모습" data-i18n-alt="swAlt" width="640" height="640" loading="lazy">
+                    <img class="sweet-title" data-sweet-title src="img/mayors-crush-sweet-title-ko.png" alt="시장님의 썸 Sweet" data-i18n-alt="swName" width="520" height="268" loading="lazy">
+                </div>
+                <div class="sweet-body">
+                    <div class="game-number">03+ — SWEET EDITION · 12+</div>
+                    <h3 data-i18n="swName">시장님의 썸 Sweet</h3>
+                    <p class="sweet-desc" data-i18n="swDesc">더 달콤하고 가볍게 즐기는 Mayor's Crush. 12세 이상 누구나 즐길 수 있는 Sweet 버전이에요.</p>
+                    <div class="chips"><span>iOS</span><span>Android</span><span>Web</span><span>12+</span></div>
+                    <div class="sweet-actions">
+                        <a class="btn" href="mayors-crush-sweet/" data-i18n="playWeb">웹에서 플레이 →</a>
+                        <div class="sweet-stores" title="출시 예정" data-i18n-title="soon">
+                            <img src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store 출시 예정" data-i18n-alt="swAsSoon" width="130" height="40">
+                            <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play 출시 예정" data-i18n-alt="swGpSoon" width="646" height="250">
+                        </div>
+                        <div class="sweet-soon" data-i18n="soonNote">App Store · Google Play 출시 예정</div>
+                    </div>
+                </div>
+            </aside>
         </div>
     </section>
 
@@ -395,6 +452,13 @@
                 playWeb: "Play on the web →",
                 contact: "We always welcome partnership proposals and feedback on our games.",
                 copied: "Email address copied!",
+                swAlt: "The two leads of Mayor's Crush in Sweet holding a heart",
+                swName: "Mayor's Crush in Sweet",
+                swDesc: "A sweeter, lighter Mayor's Crush. The Sweet edition is made for everyone aged 12 and up.",
+                swAsSoon: "Coming soon to the App Store",
+                swGpSoon: "Coming soon to Google Play",
+                soon: "Coming soon",
+                soonNote: "Coming soon to the App Store and Google Play",
                 privacy: "Privacy Policy",
                 terms: "Terms of Service",
                 deletion: "Account Deletion"
@@ -417,6 +481,13 @@
                 playWeb: "Webでプレイ →",
                 contact: "コラボのご提案やゲームへのご意見を、いつでもお待ちしています。",
                 copied: "メールアドレスをコピーしました！",
+                swAlt: "ハートを持つMayor's Crush in Sweetの二人の主人公",
+                swName: "Mayor's Crush in Sweet",
+                swDesc: "もっと甘く、気軽に楽しめるMayor's Crush。12歳以上のみんなが遊べるSweet版です。",
+                swAsSoon: "App Storeで近日配信",
+                swGpSoon: "Google Playで近日配信",
+                soon: "近日配信",
+                soonNote: "App Store・Google Playで近日配信",
                 privacy: "プライバシーポリシー",
                 terms: "利用規約",
                 deletion: "アカウント削除 / Account Deletion"
@@ -438,11 +509,15 @@
             document.querySelectorAll('a[data-legal]').forEach(a => {
                 a.href = `${a.dataset.legal}?lang=${LANG === 'ko' ? 'kr' : 'en'}`;
             });
+            document.querySelectorAll('img[data-sweet-title]').forEach(img => {
+                img.src = `img/mayors-crush-sweet-title-${LANG === 'ko' ? 'ko' : 'en'}.png`;
+            });
             const t = I18N[LANG];
             if (!t) return;
             document.title = t.title;
             document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (v) el.innerHTML = v; });
             document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = t[el.dataset.i18nAlt]; if (v) el.alt = v; });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => { const v = t[el.dataset.i18nTitle]; if (v) el.title = v; });
         })();
 
         // Reveal on scroll
