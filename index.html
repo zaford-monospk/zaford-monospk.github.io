@@ -202,12 +202,26 @@
         .footer-links a { color: #888; }
         .footer-links a:hover { color: var(--accent); }
 
+        nav li.lang-menu { display: flex; gap: 10px; padding-left: 18px; border-left: 1px solid #333; }
+        nav li.lang-menu a.current, .lang-switch a.current { color: var(--accent); }
+        .lang-switch { display: flex; justify-content: center; gap: 18px; margin-bottom: 14px; }
+        .lang-switch a { color: #777; }
+        .lang-switch a:hover { color: var(--accent); }
+
         /* reveal */
         .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1); }
         .reveal.in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        @media (max-width: 1100px) {
+            nav li.hide-sm { display: none; }
+        }
+
+        @media (max-width: 420px) {
+            nav li.hide-xs { display: none; }
         }
 
         /* --- Mobile --- */
@@ -231,11 +245,12 @@
         <a href="#home" class="logo">MONO<span>SPARK</span></a>
         <nav>
             <ul>
-                <li><a href="#games">Games</a></li>
+                <li class="hide-xs"><a href="#games">Games</a></li>
                 <li class="hide-sm"><a href="#ash-crown">Ash Crown</a></li>
                 <li class="hide-sm"><a href="#deadline-factory">Deadline Factory</a></li>
                 <li class="hide-sm"><a href="#mayors-crush">Mayor's Crush</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li class="hide-sm"><a href="#contact">Contact</a></li>
+                <li class="lang-menu"><a href="?lang=ko" data-lang="ko">KO</a><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ja" data-lang="ja">JA</a></li>
             </ul>
         </nav>
     </header>
@@ -243,7 +258,7 @@
     <section id="home" class="hero">
         <div class="eyebrow">Creative Game Studio</div>
         <h1>A Single Spark,<br><span>Illuminating</span> the Unknown.</h1>
-        <p>
+        <p data-i18n="hero">
             한 번의 반짝임이 미지의 공간을 밝히듯,<br>
             우리는 찰나의 영감을 놓치지 않고 새로운 세계를 만듭니다.
         </p>
@@ -259,20 +274,20 @@
         <div class="game-bg" style="background-image:url('ash-crown-feature.jpg')"></div>
         <div class="game-inner">
             <div class="game-media reveal">
-                <img src="ash-crown-feature.jpg" alt="Ash Crown의 캐릭터와 불타는 전장" width="1024" height="500" loading="lazy">
+                <img src="ash-crown-feature.jpg" alt="Ash Crown의 캐릭터와 불타는 전장" data-i18n-alt="acAlt" width="1024" height="500" loading="lazy">
             </div>
             <div class="game-text reveal">
                 <div class="game-number">01 — STRATEGY</div>
                 <h2>Ash Crown</h2>
-                <div class="tagline">잿더미 위에서 왕관을 차지하라.</div>
-                <p class="desc">
+                <div class="tagline" data-i18n="acTag">잿더미 위에서 왕관을 차지하라.</div>
+                <p class="desc" data-i18n="acDesc">
                     불타버린 대륙, 남은 것은 폐허와 전쟁뿐. 기지를 세우고 군대를 키워
                     적의 거점을 무너뜨리고, 잿빛 왕좌의 주인이 되세요.
                 </p>
                 <div class="chips"><span>Android</span><span>Strategy</span><span>Base Building</span></div>
                 <div class="actions">
                     <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.monospark.ashcrown" target="_blank" rel="noopener">
-                        <img src="img/badge-google-play-ko.png" alt="Google Play에서 Ash Crown 받기" width="646" height="250">
+                        <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 Ash Crown 받기" data-i18n-alt="acBadge" width="646" height="250">
                     </a>
                 </div>
             </div>
@@ -284,13 +299,13 @@
         <div class="game-bg" style="background-image:url('img/deadline-factory-feature.jpg')"></div>
         <div class="game-inner">
             <div class="game-media reveal">
-                <img src="img/deadline-factory-feature.jpg" alt="Deadline Factory 로고와 폐허 속 생존자" width="1024" height="500" loading="lazy">
+                <img src="img/deadline-factory-feature.jpg" alt="Deadline Factory 로고와 폐허 속 생존자" data-i18n-alt="dfAlt" width="1024" height="500" loading="lazy">
             </div>
             <div class="game-text reveal">
                 <div class="game-number">02 — SURVIVAL · AUTOMATION</div>
                 <h2>Deadline Factory</h2>
-                <div class="tagline">생산하고, 막아내고, 탐색하라.</div>
-                <p class="desc">
+                <div class="tagline" data-i18n="dfTag">생산하고, 막아내고, 탐색하라.</div>
+                <p class="desc" data-i18n="dfDesc">
                     지하 탄약 공장을 세우고, 몰려오는 좀비로부터 쉘터를 지키고,
                     폐허에서 살아남을 기술을 찾아오세요. 공장 자동화와 타워 디펜스,
                     탐색이 하나로 이어진 도트 서바이벌.
@@ -298,7 +313,7 @@
                 <div class="chips"><span>Android</span><span>Pixel Art</span><span>Tower Defense</span></div>
                 <div class="actions">
                     <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.monospark.deadlinefactory" target="_blank" rel="noopener">
-                        <img src="img/badge-google-play-ko.png" alt="Google Play에서 Deadline Factory 받기" width="646" height="250">
+                        <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 Deadline Factory 받기" data-i18n-alt="dfBadge" width="646" height="250">
                     </a>
                 </div>
             </div>
@@ -310,13 +325,13 @@
         <div class="game-bg" style="background-image:url('img/mayors-crush-header.jpg')"></div>
         <div class="game-inner">
             <div class="game-media reveal">
-                <img src="img/mayors-crush-header.jpg" alt="Mayor's Crush 로고와 노을 진 도시 앞의 두 시장" width="1920" height="1080" loading="lazy">
+                <img src="img/mayors-crush-header.jpg" alt="Mayor's Crush 로고와 노을 진 도시 앞의 두 시장" data-i18n-alt="mcAlt" width="1920" height="1080" loading="lazy">
             </div>
             <div class="game-text reveal">
                 <div class="game-number">03 — CITY BUILDING</div>
                 <h2>Mayor's Crush</h2>
-                <div class="tagline">도시를 키우면, 셀럽과 썸이 시작된다.</div>
-                <p class="desc">
+                <div class="tagline" data-i18n="mcTag">도시를 키우면, 셀럽과 썸이 시작된다.</div>
+                <p class="desc" data-i18n="mcDesc">
                     시장이 되어 강이 흐르는 작은 섬을 반짝이는 도시로 키워 보세요.
                     집과 가게, 랜드마크를 짓다 보면 도시를 찾아온 셀럽들과 썸이 시작됩니다.
                     셀럽들과 썸 타는 도시 경영 게임.
@@ -324,9 +339,9 @@
                 <div class="chips"><span>iOS</span><span>Web</span><span>City Building</span></div>
                 <div class="actions">
                     <a class="store-badge" href="https://apps.apple.com/us/app/mayors-crush/id6769228711" target="_blank" rel="noopener">
-                        <img src="img/badge-app-store-ko.svg" alt="App Store에서 Mayor's Crush 받기" width="130" height="40">
+                        <img src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store에서 Mayor's Crush 받기" data-i18n-alt="mcBadge" width="130" height="40">
                     </a>
-                    <a class="btn" href="mayors-crush/">웹에서 플레이 →</a>
+                    <a class="btn" href="mayors-crush/" data-i18n="playWeb">웹에서 플레이 →</a>
                 </div>
             </div>
         </div>
@@ -336,7 +351,7 @@
         <h2 class="section-title">Get in Touch</h2>
         <div class="contact-info">
             <h4>Let's spark something together.</h4>
-            <p>협업 제안이나 게임에 대한 피드백은 언제나 환영합니다.</p>
+            <p data-i18n="contact">협업 제안이나 게임에 대한 피드백은 언제나 환영합니다.</p>
             <br>
             <p><strong>Email:</strong> <span id="emailToCopy" class="copyable-email">zaford@monospk.com</span></p>
             <p><strong>Location:</strong> GoYang-Si, Republic of Korea</p>
@@ -345,16 +360,91 @@
 
     <footer>
         <div class="footer-links">
-            <a href="personals.html">개인정보 처리방침</a>
-            <a href="usages.html">이용약관</a>
-            <a href="removeaccount.html">계정삭제 / Account Deletion</a>
+            <a href="personals.html?lang=kr" data-legal="personals.html" data-i18n="privacy">개인정보 처리방침</a>
+            <a href="usages.html?lang=kr" data-legal="usages.html" data-i18n="terms">이용약관</a>
+            <a href="removeaccount.html" data-i18n="deletion">계정삭제 / Account Deletion</a>
+        </div>
+        <div class="lang-switch" aria-label="Language">
+            <a href="?lang=ko" data-lang="ko">한국어</a>
+            <a href="?lang=en" data-lang="en">English</a>
+            <a href="?lang=ja" data-lang="ja">日本語</a>
         </div>
         <p>&copy; 2026 MONOSPARK. All rights reserved.</p>
     </footer>
 
-    <div id="copyToast" class="toast-message">이메일 주소가 복사되었습니다!</div>
+    <div id="copyToast" class="toast-message" data-i18n="copied">이메일 주소가 복사되었습니다!</div>
 
     <script>
+        // ?lang=ko(kr) 또는 없음 → 한국어, en → 영어, ja(jp) → 일본어, 그 밖의 값 → 영어
+        const I18N = {
+            en: {
+                title: "MONOSPARK - Creative Game Studio",
+                hero: "Just as a single spark lights up the unknown,<br>we catch every fleeting inspiration and turn it into new worlds.",
+                acAlt: "Ash Crown heroine and a burning battlefield",
+                acTag: "Claim the crown from the ashes.",
+                acDesc: "A scorched continent where only ruins and war remain. Build your base, raise an army, tear down enemy strongholds and take the throne of ash.",
+                acBadge: "Get Ash Crown on Google Play",
+                dfAlt: "Deadline Factory logo and a survivor in the ruins",
+                dfTag: "Build. Defend. Scavenge.",
+                dfDesc: "Build an underground ammo factory, hold your shelter against the zombie horde, and scavenge the ruins for the tech that keeps you alive. Factory automation, tower defense and exploration in one pixel-art survival game.",
+                dfBadge: "Get Deadline Factory on Google Play",
+                mcAlt: "Mayor's Crush logo and two mayors in front of a sunset city",
+                mcTag: "Grow your city, and the celebs come calling.",
+                mcDesc: "Become mayor and turn a small river island into a sparkling city. Build homes, shops and landmarks, and sparks start to fly with the celebrities who move in. A city-building game with a crush.",
+                mcBadge: "Download Mayor's Crush on the App Store",
+                playWeb: "Play on the web →",
+                contact: "We always welcome partnership proposals and feedback on our games.",
+                copied: "Email address copied!",
+                privacy: "Privacy Policy",
+                terms: "Terms of Service",
+                deletion: "Account Deletion"
+            },
+            ja: {
+                title: "MONOSPARK - Creative Game Studio",
+                hero: "ひとつの閃きが未知を照らすように、<br>私たちは一瞬のインスピレーションを逃さず、新しい世界をつくります。",
+                acAlt: "Ash Crownのキャラクターと燃える戦場",
+                acTag: "灰の上で、王冠をつかめ。",
+                acDesc: "焼け落ちた大陸に残ったのは、廃墟と戦争だけ。基地を築き、軍を育て、敵の拠点を打ち崩して、灰の玉座の主となれ。",
+                acBadge: "Google PlayでAsh Crownを手に入れよう",
+                dfAlt: "Deadline Factoryのロゴと廃墟の生存者",
+                dfTag: "作り、守り、探索せよ。",
+                dfDesc: "地下に弾薬工場を築き、押し寄せるゾンビからシェルターを守り、廃墟で生き延びるための技術を持ち帰ろう。工場の自動化、タワーディフェンス、探索がひとつにつながったドット絵サバイバル。",
+                dfBadge: "Google PlayでDeadline Factoryを手に入れよう",
+                mcAlt: "Mayor's Crushのロゴと夕焼けの街に立つ二人の市長",
+                mcTag: "街を育てれば、セレブとの恋が始まる。",
+                mcDesc: "市長になって、川の流れる小さな島をきらめく都市へ育てよう。家やお店、ランドマークを建てていくと、街にやって来たセレブたちとの恋が動き出す。セレブと恋する街づくりゲーム。",
+                mcBadge: "App StoreからMayor's Crushをダウンロード",
+                playWeb: "Webでプレイ →",
+                contact: "コラボのご提案やゲームへのご意見を、いつでもお待ちしています。",
+                copied: "メールアドレスをコピーしました！",
+                privacy: "プライバシーポリシー",
+                terms: "利用規約",
+                deletion: "アカウント削除 / Account Deletion"
+            }
+        };
+        const rawLang = (new URLSearchParams(location.search).get("lang") || "ko").toLowerCase();
+        const LANG = (rawLang === "kr" || rawLang.startsWith("ko")) ? "ko"
+                   : (rawLang === "jp" || rawLang.startsWith("ja")) ? "ja" : "en";
+        (function applyLang() {
+            document.documentElement.lang = LANG;
+            document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('current', a.dataset.lang === LANG));
+            document.querySelectorAll('img[data-badge]').forEach(img => {
+                img.src = img.dataset.badge === 'app-store'
+                    ? `img/badge-app-store-${LANG}.svg` : `img/badge-google-play-${LANG}.png`;
+            });
+            document.querySelectorAll('a[href*="play.google.com"]').forEach(a => {
+                const u = new URL(a.href); u.searchParams.set('hl', LANG); a.href = u.toString();
+            });
+            document.querySelectorAll('a[data-legal]').forEach(a => {
+                a.href = `${a.dataset.legal}?lang=${LANG === 'ko' ? 'kr' : 'en'}`;
+            });
+            const t = I18N[LANG];
+            if (!t) return;
+            document.title = t.title;
+            document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (v) el.innerHTML = v; });
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = t[el.dataset.i18nAlt]; if (v) el.alt = v; });
+        })();
+
         // Reveal on scroll
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
