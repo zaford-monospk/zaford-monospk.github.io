@@ -188,7 +188,8 @@
         .sweet-card .chips { margin-bottom: 18px; }
         .sweet-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
         .sweet-actions .btn { padding: 11px 20px; }
-        .sweet-stores { display: flex; gap: 10px; opacity: 0.45; filter: grayscale(1); }
+        .sweet-stores { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .sweet-stores .soon { opacity: 0.45; filter: grayscale(1); }
         .sweet-stores img { height: 36px; width: auto; }
         .sweet-soon { font-size: 0.78rem; color: #aaa; letter-spacing: 0.5px; }
         @media (max-width: 1300px) {
@@ -377,10 +378,13 @@
                     집과 가게, 랜드마크를 짓다 보면 도시를 찾아온 셀럽들과 썸이 시작됩니다.
                     셀럽들과 썸 타는 도시 경영 게임.
                 </p>
-                <div class="chips"><span>iOS</span><span>Web</span><span>City Building</span><span>18+</span></div>
+                <div class="chips"><span>iOS</span><span>Android</span><span>Web</span><span>City Building</span><span>18+</span></div>
                 <div class="actions">
                     <a class="store-badge" href="https://apps.apple.com/us/app/mayors-crush/id6769228711" target="_blank" rel="noopener">
                         <img src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store에서 Mayor's Crush 받기" data-i18n-alt="mcBadge" width="130" height="40">
+                    </a>
+                    <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.monospark.mayorscrush" target="_blank" rel="noopener">
+                        <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 Mayor's Crush 받기" data-i18n-alt="mcGpBadge" width="646" height="250">
                     </a>
                     <a class="btn" href="mayors-crush/" data-i18n="playWeb">웹에서 플레이 →</a>
                 </div>
@@ -400,11 +404,13 @@
                     <div class="chips"><span>iOS</span><span>Android</span><span>Web</span><span>12+</span></div>
                     <div class="sweet-actions">
                         <a class="btn" href="mayors-crush-sweet/" data-i18n="playWeb">웹에서 플레이 →</a>
-                        <div class="sweet-stores" title="출시 예정" data-i18n-title="soon">
-                            <img src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store 출시 예정" data-i18n-alt="swAsSoon" width="130" height="40">
-                            <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play 출시 예정" data-i18n-alt="swGpSoon" width="646" height="250">
+                        <div class="sweet-stores">
+                            <a href="https://play.google.com/store/apps/details?id=com.monospark.mayorscrushinsweet" target="_blank" rel="noopener">
+                                <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 시장님의 썸 Sweet 받기" data-i18n-alt="swGpBadge" width="646" height="250">
+                            </a>
+                            <img class="soon" src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store 출시 예정" data-i18n-alt="swAsSoon" title="출시 예정" data-i18n-title="soon" width="130" height="40">
                         </div>
-                        <div class="sweet-soon" data-i18n="soonNote">App Store · Google Play 출시 예정</div>
+                        <div class="sweet-soon" data-i18n="soonNote">App Store 출시 예정</div>
                     </div>
                 </div>
             </aside>
@@ -456,6 +462,7 @@
                 mcTag: "Grow your city, and the celebs come calling.",
                 mcDesc: "Become mayor and turn a small river island into a sparkling city. Build homes, shops and landmarks, and sparks start to fly with the celebrities who move in. A city-building game with a crush.",
                 mcBadge: "Download Mayor's Crush on the App Store",
+                mcGpBadge: "Get Mayor's Crush on Google Play",
                 playWeb: "Play on the web →",
                 contact: "We always welcome partnership proposals and feedback on our games.",
                 copied: "Email address copied!",
@@ -463,9 +470,9 @@
                 swName: "Mayor's Crush in Sweet",
                 swDesc: "A sweeter, lighter Mayor's Crush. The Sweet edition is made for everyone aged 12 and up.",
                 swAsSoon: "Coming soon to the App Store",
-                swGpSoon: "Coming soon to Google Play",
+                swGpBadge: "Get Mayor's Crush in Sweet on Google Play",
                 soon: "Coming soon",
-                soonNote: "Coming soon to the App Store and Google Play",
+                soonNote: "Coming soon to the App Store",
                 privacy: "Privacy Policy",
                 terms: "Terms of Service",
                 deletion: "Account Deletion"
@@ -485,6 +492,7 @@
                 mcTag: "街を育てれば、セレブとの恋が始まる。",
                 mcDesc: "市長になって、川の流れる小さな島をきらめく都市へ育てよう。家やお店、ランドマークを建てていくと、街にやって来たセレブたちとの恋が動き出す。セレブと恋する街づくりゲーム。",
                 mcBadge: "App StoreからMayor's Crushをダウンロード",
+                mcGpBadge: "Google PlayでMayor's Crushを手に入れよう",
                 playWeb: "Webでプレイ →",
                 contact: "コラボのご提案やゲームへのご意見を、いつでもお待ちしています。",
                 copied: "メールアドレスをコピーしました！",
@@ -492,9 +500,9 @@
                 swName: "Mayor's Crush in Sweet",
                 swDesc: "もっと甘く、気軽に楽しめるMayor's Crush。12歳以上のみんなが遊べるSweet版です。",
                 swAsSoon: "App Storeで近日配信",
-                swGpSoon: "Google Playで近日配信",
+                swGpBadge: "Google PlayでMayor's Crush in Sweetを手に入れよう",
                 soon: "近日配信",
-                soonNote: "App Store・Google Playで近日配信",
+                soonNote: "App Storeで近日配信",
                 privacy: "プライバシーポリシー",
                 terms: "利用規約",
                 deletion: "アカウント削除 / Account Deletion"
