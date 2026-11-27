@@ -331,7 +331,7 @@
                         <img src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store에서 Ash Crown 받기" data-i18n-alt="acAsBadge" width="130" height="40">
                     </a>
                     <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.monospark.ashcrown" target="_blank" rel="noopener">
-                        <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 Ash Crown 받기" data-i18n-alt="acBadge" width="646" height="250">
+                        <img src="img/badge-gplay-ko.png" data-badge="google-play" alt="Google Play에서 Ash Crown 받기" data-i18n-alt="acBadge" width="646" height="192">
                     </a>
                 </div>
             </div>
@@ -357,7 +357,7 @@
                 <div class="chips"><span>Android</span><span>Pixel Art</span><span>Tower Defense</span></div>
                 <div class="actions">
                     <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.monospark.deadlinefactory" target="_blank" rel="noopener">
-                        <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 Deadline Factory 받기" data-i18n-alt="dfBadge" width="646" height="250">
+                        <img src="img/badge-gplay-ko.png" data-badge="google-play" alt="Google Play에서 Deadline Factory 받기" data-i18n-alt="dfBadge" width="646" height="192">
                     </a>
                 </div>
             </div>
@@ -387,7 +387,7 @@
                         <img src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store에서 Mayor's Crush 받기" data-i18n-alt="mcBadge" width="130" height="40">
                     </a>
                     <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.monospark.mayorscrush" target="_blank" rel="noopener">
-                        <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 Mayor's Crush 받기" data-i18n-alt="mcGpBadge" width="646" height="250">
+                        <img src="img/badge-gplay-ko.png" data-badge="google-play" alt="Google Play에서 Mayor's Crush 받기" data-i18n-alt="mcGpBadge" width="646" height="192">
                     </a>
                     <a class="btn" href="mayors-crush/" data-i18n="playWeb">웹에서 플레이 →</a>
                 </div>
@@ -409,7 +409,7 @@
                         <a class="btn" href="mayors-crush-sweet/" data-i18n="playWeb">웹에서 플레이 →</a>
                         <div class="sweet-stores">
                             <a href="https://play.google.com/store/apps/details?id=com.monospark.mayorscrushinsweet" target="_blank" rel="noopener">
-                                <img src="img/badge-google-play-ko.png" data-badge="google-play" alt="Google Play에서 시장님의 썸 Sweet 받기" data-i18n-alt="swGpBadge" width="646" height="250">
+                                <img src="img/badge-gplay-ko.png" data-badge="google-play" alt="Google Play에서 시장님의 썸 Sweet 받기" data-i18n-alt="swGpBadge" width="646" height="192">
                             </a>
                             <img class="soon" src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store 출시 예정" data-i18n-alt="swAsSoon" title="출시 예정" data-i18n-title="soon" width="130" height="40">
                         </div>
@@ -521,7 +521,7 @@
             document.querySelectorAll('[data-lang]').forEach(a => a.classList.toggle('current', a.dataset.lang === LANG));
             document.querySelectorAll('img[data-badge]').forEach(img => {
                 img.src = img.dataset.badge === 'app-store'
-                    ? `img/badge-app-store-${LANG}.svg` : `img/badge-google-play-${LANG}.png`;
+                    ? `img/badge-app-store-${LANG}.svg` : `img/badge-gplay-${LANG}.png`;
             });
             document.querySelectorAll('a[href*="play.google.com"]').forEach(a => {
                 const u = new URL(a.href); u.searchParams.set('hl', LANG); a.href = u.toString();
