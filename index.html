@@ -162,7 +162,9 @@
         #ash-crown { --game-accent: #ff5a3c; }
         #deadline-factory { --game-accent: #f2a03d; }
         #mayors-crush { --game-accent: #ff9ad5; }
+        #toss-apps { --game-accent: #ffc97a; }
         #hanbyeol { --game-accent: #ffc97a; }
+        #today-summary { --game-accent: #ff8a4c; }
 
 
         /* Mayor's Crush + Sweet side card */
@@ -203,6 +205,32 @@
             padding: 0.35em 0.55em; border-radius: 6px;
             background: #e5243b; color: #fff; position: relative; top: -0.15em;
         }
+
+        /* Apps in Toss: one band, cards side by side */
+        .toss-inner { width: 100%; padding: 100px 8vw; }
+        .toss-head { margin-bottom: 40px; }
+        .toss-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 900; color: #fff; margin-bottom: 12px; }
+        .toss-head .desc { margin-bottom: 0; }
+        .toss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .toss-card {
+            display: flex; flex-direction: column;
+            background: rgba(20,20,24,0.72); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+        }
+        .toss-art { aspect-ratio: 1504 / 741; overflow: hidden; }
+        .toss-art img { width: 100%; height: 100%; object-fit: cover; }
+        .today-art {
+            display: flex; align-items: center; justify-content: center; gap: 6%;
+            background: radial-gradient(circle at 75% 20%, #ffe1c2 0%, #fff3ea 45%, #fde3d8 100%);
+        }
+        .today-art .today-icon { width: 34%; height: auto; border-radius: 22%; box-shadow: 0 14px 30px rgba(214,80,40,0.3); }
+        .today-name { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 900; color: #2b2b33; letter-spacing: -0.5px; }
+        .toss-body { padding: 26px 26px 30px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+        .toss-body h3 { font-size: 1.7rem; color: #fff; line-height: 1.15; margin-bottom: 6px; }
+        .toss-body .tagline { font-size: 1.02rem; margin-bottom: 12px; }
+        .toss-desc { color: #c8c8c8; font-size: 0.98rem; margin-bottom: 18px; }
+        .toss-body .chips { margin-bottom: 22px; }
+        .toss-body .btn { margin-top: auto; }
 
         /* --- Contact --- */
         .section { padding: 120px 12vw; border-top: 1px solid #151515; }
@@ -274,6 +302,8 @@
             .game-inner { grid-template-columns: 1fr; padding: 70px 16px; gap: 34px; }
             .game.reverse .game-media { order: 0; }
             .mc-inner { grid-template-columns: 1fr; }
+            .toss-inner { padding: 70px 16px; }
+            .toss-grid { grid-template-columns: 1fr; gap: 24px; }
             .sweet-card { max-width: 420px; }
             .game::after, .game.reverse::after { background: rgba(5,5,5,0.78); }
             .section { padding: 80px 16px; }
@@ -291,7 +321,7 @@
                 <li class="hide-sm"><a href="#ash-crown">Ash Crown</a></li>
                 <li class="hide-sm"><a href="#deadline-factory">Deadline Factory</a></li>
                 <li class="hide-sm"><a href="#mayors-crush">Mayor's Crush</a></li>
-                <li class="hide-sm"><a href="#hanbyeol" data-i18n="hbName">한별이</a></li>
+                <li class="hide-sm"><a href="#toss-apps" data-i18n="tossHead">토스 미니앱</a></li>
                 <li class="hide-sm"><a href="#contact">Contact</a></li>
                 <li class="lang-menu"><a href="?lang=ko" data-lang="ko">KO</a><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ja" data-lang="ja">JA</a></li>
             </ul>
@@ -310,6 +340,7 @@
             <a href="#deadline-factory">Deadline Factory</a>
             <a href="#mayors-crush">Mayor's Crush</a>
             <a href="#hanbyeol" data-i18n="hbName">한별이</a>
+            <a href="#today-summary" data-i18n="tsName">오늘요약</a>
         </div>
     </section>
 
@@ -421,25 +452,41 @@
         </div>
     </section>
 
-    <!-- 04 한별이 (앱인토스 미니앱) -->
-    <section id="hanbyeol" class="game reverse">
+    <!-- 04 앱인토스 미니앱: 토스 앱끼리 한 단을 가로로 나눠 씀 -->
+    <section id="toss-apps" class="game toss-row">
         <div class="game-bg" style="background-image:url('img/hanbyeol-feature.jpg')"></div>
-        <div class="game-inner">
-            <div class="game-media reveal">
-                <img src="img/hanbyeol-feature.jpg" alt="한별이 로고와 남성·여성 캐릭터, 강아지" data-i18n-alt="hbAlt" width="1504" height="741" loading="lazy">
+        <div class="toss-inner">
+            <div class="toss-head reveal">
+                <div class="game-number">04 — APPS IN TOSS</div>
+                <h2 data-i18n="tossHead">토스 미니앱</h2>
+                <p class="desc" data-i18n="tossLead">앱을 설치하지 않아도 토스에서 바로 쓸 수 있어요.</p>
             </div>
-            <div class="game-text reveal">
-                <div class="game-number">04 — AI COMPANION</div>
-                <h2 data-i18n="hbName">한별이</h2>
-                <div class="tagline" data-i18n="hbTag">매일 다정하게 들어주는 AI 말벗.</div>
-                <p class="desc" data-i18n="hbDesc">
-                    여성·남성·강아지 중 마음에 드는 친구를 골라 편하게 이야기해 보세요.
-                    앱을 설치하지 않아도 토스에서 바로 쓸 수 있어요.
-                </p>
-                <div class="chips"><span>Toss Mini App</span><span>AI</span><span>Healing</span></div>
-                <div class="actions">
-                    <a class="btn" href="https://tossminiapp.com/s/hlOyPzY9" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
-                </div>
+            <div class="toss-grid">
+                <article id="hanbyeol" class="toss-card reveal">
+                    <div class="toss-art">
+                        <img src="img/hanbyeol-feature.jpg" alt="한별이 로고와 남성·여성 캐릭터, 강아지" data-i18n-alt="hbAlt" width="1504" height="741" loading="lazy">
+                    </div>
+                    <div class="toss-body">
+                        <h3 data-i18n="hbName">한별이</h3>
+                        <div class="tagline" data-i18n="hbTag">매일 다정하게 들어주는 AI 말벗.</div>
+                        <p class="toss-desc" data-i18n="hbDesc">여성·남성·강아지 중 마음에 드는 친구를 골라 편하게 이야기해 보세요.</p>
+                        <div class="chips"><span>Toss Mini App</span><span>AI</span><span>Healing</span></div>
+                        <a class="btn" href="https://tossminiapp.com/s/hlOyPzY9" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
+                    </div>
+                </article>
+                <article id="today-summary" class="toss-card reveal">
+                    <div class="toss-art today-art">
+                        <img class="today-icon" src="img/today-summary-icon.png" alt="오늘요약 앱 아이콘" data-i18n-alt="tsAlt" width="304" height="304" loading="lazy">
+                        <div class="today-name" data-i18n="tsName">오늘요약</div>
+                    </div>
+                    <div class="toss-body">
+                        <h3 data-i18n="tsName">오늘요약</h3>
+                        <div class="tagline" data-i18n="tsTag">우리 동네 정보와 뉴스를 한눈에.</div>
+                        <p class="toss-desc" data-i18n="tsDesc">오늘 알아 두면 좋은 동네 소식과 뉴스를 짧게 정리해 보여 줘요.</p>
+                        <div class="chips"><span>Toss Mini App</span><span>News</span><span>Local</span></div>
+                        <a class="btn" href="https://tossminiapp.com/d/monospark-cardnews/launch" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -494,8 +541,14 @@
                 hbName: "Hanbyeol",
                 hbAlt: "Hanbyeol logo with its two companions and a puppy",
                 hbTag: "An AI companion who listens warmly, every day.",
-                hbDesc: "Pick a friend you like, a woman, a man or a puppy, and talk about anything. No install needed: it runs right inside the Toss app (Korea).",
+                hbDesc: "Pick a friend you like, a woman, a man or a puppy, and talk about anything.",
                 hbOpen: "Open in Toss →",
+                tossHead: "Toss Mini Apps",
+                tossLead: "No install needed: they run right inside the Toss app (Korea).",
+                tsName: "Today Summary",
+                tsAlt: "Today Summary app icon",
+                tsTag: "Your neighborhood and the news, at a glance.",
+                tsDesc: "Short summaries of today's local updates and news worth knowing.",
                 contact: "We always welcome partnership proposals and feedback on our games.",
                 copied: "Email address copied!",
                 swAlt: "The two leads of Mayor's Crush in Sweet holding a heart",
@@ -529,8 +582,14 @@
                 hbName: "Hanbyeol",
                 hbAlt: "Hanbyeolのロゴと男女のキャラクター、子犬",
                 hbTag: "毎日やさしく話を聞いてくれる、AIの話し相手。",
-                hbDesc: "女性・男性・子犬の中から好きな相手を選んで、気軽におしゃべりしよう。インストール不要、Tossアプリ（韓国）からすぐに使えます。",
+                hbDesc: "女性・男性・子犬の中から好きな相手を選んで、気軽におしゃべりしよう。",
                 hbOpen: "Tossで開く →",
+                tossHead: "Tossミニアプリ",
+                tossLead: "インストール不要、Tossアプリ（韓国）からすぐに使えます。",
+                tsName: "今日のまとめ",
+                tsAlt: "今日のまとめのアプリアイコン",
+                tsTag: "地元の情報とニュースをひと目で。",
+                tsDesc: "今日知っておきたい地域の話題とニュースを短くまとめてお届けします。",
                 contact: "コラボのご提案やゲームへのご意見を、いつでもお待ちしています。",
                 copied: "メールアドレスをコピーしました！",
                 swAlt: "ハートを持つMayor's Crush in Sweetの二人の主人公",
