@@ -213,7 +213,7 @@
         .toss-head { margin-bottom: 40px; }
         .toss-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 900; color: #fff; margin-bottom: 12px; }
         .toss-head .desc { margin-bottom: 0; }
-        /* one row, scrolls sideways; JS clones the cards for an endless auto-scroll */
+        /* one row, scrolls sideways; JS rotates the cards so it loops (circular) */
         .toss-grid {
             display: flex; gap: 32px; overflow-x: auto; overscroll-behavior-x: contain;
             margin: 0 -8vw; padding: 0 8vw 18px;
@@ -221,7 +221,7 @@
         }
         .toss-grid::-webkit-scrollbar { height: 6px; }
         .toss-grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 3px; }
-        .toss-grid > .toss-card { flex: 0 0 clamp(300px, 30vw, 440px); }
+        .toss-grid > .toss-card { flex: 0 0 max(300px, 28vw); }
         .toss-card {
             display: flex; flex-direction: column;
             background: rgba(20,20,24,0.72); border: 1px solid rgba(255,255,255,0.08);
@@ -689,25 +689,26 @@
             document.querySelectorAll('[data-i18n-title]').forEach(el => { const v = t[el.dataset.i18nTitle]; if (v) el.title = v; });
         })();
 
-        // Toss row: endless auto-scroll, pauses on hover / touch / manual scroll
-        (function tossAutoScroll() {
+        // Toss row: circular carousel. No copies: the card that scrolls out on one side
+        // is moved to the other side, so the scroll width stays the same 4 cards.
+        (function tossCarousel() {
             const track = document.querySelector('.toss-grid');
-            if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const originals = [...track.children];
-            const addCopies = () => originals.forEach(c => {
-                const k = c.cloneNode(true);
-                k.removeAttribute('id'); k.setAttribute('aria-hidden', 'true'); k.classList.add('clone');
-                k.querySelectorAll('a').forEach(a => a.tabIndex = -1);
-                track.appendChild(k);
-            });
-            const loopW = () => track.children[originals.length].offsetLeft - originals[0].offsetLeft;
-            // enough copies that the wrap point is always reachable, even on very wide screens
-            const fill = () => { for (let i = 0; i < 4 && track.scrollWidth - track.clientWidth < loopW() + 4; i++) addCopies(); };
-            addCopies(); fill();
-            addEventListener('resize', fill);
-            const SPEED = 40;                 // px per second
-            let pos = track.scrollLeft, expected = pos, last = 0;
-            let hover = false, holdUntil = 0, visible = false;
+            if (!track) return;
+            const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+            const maxScroll = () => track.scrollWidth - track.clientWidth;
+            let expected = track.scrollLeft;
+            const setLeft = v => { track.scrollLeft = v; expected = track.scrollLeft; };
+            function forward() {           // first card -> end
+                const c = track.firstElementChild, w = c.offsetWidth + gap();
+                if (maxScroll() < w) return false;
+                track.appendChild(c); setLeft(track.scrollLeft - w); return true;
+            }
+            function backward() {          // last card -> front
+                const c = track.lastElementChild, w = c.offsetWidth + gap();
+                if (maxScroll() < w) return false;
+                track.insertBefore(c, track.firstElementChild); setLeft(track.scrollLeft + w); return true;
+            }
+            let hover = false, holdUntil = 0, visible = false, pos = track.scrollLeft, last = 0;
             const hold = (ms = 2500) => { holdUntil = performance.now() + ms; };
             track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
             track.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; hold(600); } });
@@ -716,16 +717,23 @@
             track.addEventListener('wheel', () => hold(), { passive: true });
             track.addEventListener('focusin', () => hold(6000));
             track.addEventListener('scroll', () => {
-                if (Math.abs(track.scrollLeft - expected) > 2) { hold(); pos = track.scrollLeft; expected = pos; }
+                if (Math.abs(track.scrollLeft - expected) <= 2) return;   // our own move
+                hold();
+                // manual scroll: wrap around at either end
+                if (track.scrollLeft < 2) backward();
+                else if (track.scrollLeft > maxScroll() - 2) forward();
+                expected = track.scrollLeft; pos = expected;
             }, { passive: true });
             new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(track);
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const SPEED = 40;               // px per second
             function step(now) {
                 const dt = last ? Math.min(now - last, 100) / 1000 : 0; last = now;
-                if (visible && !hover && now >= holdUntil && !document.hidden) {
-                    const w = loopW();
+                if (visible && !hover && now >= holdUntil && !document.hidden && maxScroll() > 0) {
                     pos += SPEED * dt;
-                    if (w > 0 && pos >= w) pos -= w;
-                    track.scrollLeft = pos; expected = track.scrollLeft;
+                    const first = track.firstElementChild.offsetWidth + gap();
+                    if (pos >= first && forward()) pos -= first;
+                    setLeft(pos);
                 }
                 requestAnimationFrame(step);
             }
