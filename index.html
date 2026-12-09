@@ -221,7 +221,7 @@
         }
         .toss-grid::-webkit-scrollbar { height: 6px; }
         .toss-grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 3px; }
-        .toss-grid > .toss-card { flex: 0 0 max(300px, 28vw); }
+        .toss-grid > .toss-card { flex: 0 0 clamp(300px, 30vw, 440px); }
         .toss-card {
             display: flex; flex-direction: column;
             background: rgba(20,20,24,0.72); border: 1px solid rgba(255,255,255,0.08);
@@ -729,9 +729,10 @@
             const SPEED = 40;               // px per second
             function step(now) {
                 const dt = last ? Math.min(now - last, 100) / 1000 : 0; last = now;
-                if (visible && !hover && now >= holdUntil && !document.hidden && maxScroll() > 0) {
+                // too few cards to loop (no room to move one card around): stay still
+                const first = track.firstElementChild.offsetWidth + gap();
+                if (visible && !hover && now >= holdUntil && !document.hidden && maxScroll() >= first) {
                     pos += SPEED * dt;
-                    const first = track.firstElementChild.offsetWidth + gap();
                     if (pos >= first && forward()) pos -= first;
                     setLeft(pos);
                 }
