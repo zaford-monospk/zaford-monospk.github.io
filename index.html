@@ -220,6 +220,9 @@
             scrollbar-width: none;
         }
         .toss-grid::-webkit-scrollbar { display: none; }
+        .toss-grid { cursor: grab; }
+        .toss-grid.dragging { cursor: grabbing; user-select: none; }
+        .toss-grid img { -webkit-user-drag: none; }
         .toss-grid > .toss-card { flex: 0 0 clamp(300px, 30vw, 440px); }
         .toss-card {
             display: flex; flex-direction: column;
@@ -723,6 +726,27 @@
                 else if (track.scrollLeft > maxScroll() - 2) forward();
                 expected = track.scrollLeft; pos = expected;
             }, { passive: true });
+            // mouse click-and-drag to scroll (touch already scrolls natively)
+            let dragX = null, dragged = false;
+            track.addEventListener('pointerdown', e => {
+                if (e.pointerType !== 'mouse' || e.button !== 0) return;
+                dragX = e.clientX; dragged = false;
+            });
+            addEventListener('pointermove', e => {
+                if (dragX === null) return;
+                const dx = e.clientX - dragX;
+                if (!dragged && Math.abs(dx) < 5) return;
+                if (!dragged) { dragged = true; track.classList.add('dragging'); }
+                dragX = e.clientX; hold(4000);
+                track.scrollLeft -= dx;          // the scroll handler wraps the cards at either end
+            });
+            addEventListener('pointerup', () => {
+                if (dragX === null) return;
+                dragX = null; track.classList.remove('dragging'); hold(2500);
+            });
+            // a drag must not also open the card's link
+            track.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+            track.addEventListener('dragstart', e => e.preventDefault());
             new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(track);
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const SPEED = 40;               // px per second
