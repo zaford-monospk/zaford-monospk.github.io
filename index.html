@@ -213,7 +213,15 @@
         .toss-head { margin-bottom: 40px; }
         .toss-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 900; color: #fff; margin-bottom: 12px; }
         .toss-head .desc { margin-bottom: 0; }
-        .toss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(300px, 40%), 1fr)); gap: 32px; }
+        /* one row, scrolls sideways; JS clones the cards for an endless auto-scroll */
+        .toss-grid {
+            display: flex; gap: 32px; overflow-x: auto; overscroll-behavior-x: contain;
+            margin: 0 -8vw; padding: 0 8vw 18px;
+            scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent;
+        }
+        .toss-grid::-webkit-scrollbar { height: 6px; }
+        .toss-grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 3px; }
+        .toss-grid > .toss-card { flex: 0 0 clamp(300px, 30vw, 440px); }
         .toss-card {
             display: flex; flex-direction: column;
             background: rgba(20,20,24,0.72); border: 1px solid rgba(255,255,255,0.08);
@@ -308,7 +316,8 @@
             .game.reverse .game-media { order: 0; }
             .mc-inner { grid-template-columns: 1fr; }
             .toss-inner { padding: 70px 16px; }
-            .toss-grid { grid-template-columns: 1fr; gap: 24px; }
+            .toss-grid { gap: 16px; margin: 0 -16px; padding: 0 16px 14px; }
+            .toss-grid > .toss-card { flex-basis: 82vw; }
             .sweet-card { max-width: 420px; }
             .game::after, .game.reverse::after { background: rgba(5,5,5,0.78); }
             .section { padding: 80px 16px; }
@@ -469,8 +478,8 @@
                 <h2 data-i18n="tossHead">토스 미니앱</h2>
                 <p class="desc" data-i18n="tossLead">앱을 설치하지 않아도 토스에서 바로 쓸 수 있어요.</p>
             </div>
-            <div class="toss-grid">
-                <article id="saloragi" class="toss-card reveal">
+            <div class="toss-grid reveal">
+                <article id="saloragi" class="toss-card">
                     <div class="toss-art">
                         <img src="img/saloragi-feature.jpg" alt="살오라기 로고와 얽힌 화살표" data-i18n-alt="soAlt" width="1932" height="952" loading="lazy">
                     </div>
@@ -482,7 +491,7 @@
                         <a class="btn" href="https://tossminiapp.com/d/monospark-arrowescape/launch" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
                     </div>
                 </article>
-                <article id="today-summary" class="toss-card reveal">
+                <article id="today-summary" class="toss-card">
                     <div class="toss-art today-art">
                         <img class="today-icon" src="img/today-summary-icon.png" alt="오늘요약 앱 아이콘" data-i18n-alt="tsAlt" width="304" height="304" loading="lazy">
                         <div class="today-name" data-i18n="tsName">오늘요약</div>
@@ -495,7 +504,7 @@
                         <a class="btn" href="https://tossminiapp.com/d/monospark-cardnews/launch" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
                     </div>
                 </article>
-                <article id="janggi" class="toss-card reveal">
+                <article id="janggi" class="toss-card">
                     <div class="toss-art">
                         <img src="img/janggi-feature.jpg" alt="장기 100단 대국 화면과 승급 화면" data-i18n-alt="jgAlt" width="1504" height="741" loading="lazy">
                     </div>
@@ -507,7 +516,7 @@
                         <a class="btn" href="https://tossminiapp.com/d/monospark-janggi/launch" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
                     </div>
                 </article>
-                <article id="quiz-run" class="toss-card reveal">
+                <article id="quiz-run" class="toss-card">
                     <div class="toss-art today-art quiz-art">
                         <img class="today-icon" src="img/quiz-run-icon.png" alt="도전 퀴즈달리기 앱 아이콘" data-i18n-alt="qrAlt" width="298" height="298" loading="lazy">
                         <div class="today-name" data-i18n="qrName">도전 퀴즈달리기</div>
@@ -678,6 +687,49 @@
             document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (v) el.innerHTML = v; });
             document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = t[el.dataset.i18nAlt]; if (v) el.alt = v; });
             document.querySelectorAll('[data-i18n-title]').forEach(el => { const v = t[el.dataset.i18nTitle]; if (v) el.title = v; });
+        })();
+
+        // Toss row: endless auto-scroll, pauses on hover / touch / manual scroll
+        (function tossAutoScroll() {
+            const track = document.querySelector('.toss-grid');
+            if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const originals = [...track.children];
+            const addCopies = () => originals.forEach(c => {
+                const k = c.cloneNode(true);
+                k.removeAttribute('id'); k.setAttribute('aria-hidden', 'true'); k.classList.add('clone');
+                k.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+                track.appendChild(k);
+            });
+            const loopW = () => track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+            // enough copies that the wrap point is always reachable, even on very wide screens
+            const fill = () => { for (let i = 0; i < 4 && track.scrollWidth - track.clientWidth < loopW() + 4; i++) addCopies(); };
+            addCopies(); fill();
+            addEventListener('resize', fill);
+            const SPEED = 40;                 // px per second
+            let pos = track.scrollLeft, expected = pos, last = 0;
+            let hover = false, holdUntil = 0, visible = false;
+            const hold = (ms = 2500) => { holdUntil = performance.now() + ms; };
+            track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+            track.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; hold(600); } });
+            track.addEventListener('pointerdown', () => hold(4000));
+            track.addEventListener('touchstart', () => hold(4000), { passive: true });
+            track.addEventListener('wheel', () => hold(), { passive: true });
+            track.addEventListener('focusin', () => hold(6000));
+            track.addEventListener('scroll', () => {
+                if (Math.abs(track.scrollLeft - expected) > 2) { hold(); pos = track.scrollLeft; expected = pos; }
+            }, { passive: true });
+            new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(track);
+            function step(now) {
+                const dt = last ? Math.min(now - last, 100) / 1000 : 0; last = now;
+                if (visible && !hover && now >= holdUntil && !document.hidden) {
+                    const w = loopW();
+                    pos += SPEED * dt;
+                    if (w > 0 && pos >= w) pos -= w;
+                    track.scrollLeft = pos; expected = track.scrollLeft;
+                }
+                requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
         })();
 
         // Reveal on scroll
