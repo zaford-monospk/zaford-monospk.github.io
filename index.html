@@ -165,6 +165,7 @@
         #toss-apps { --game-accent: #ffc97a; }
         #saloragi { --game-accent: #e83a3f; }
         #today-summary { --game-accent: #ff8a4c; }
+        #quiz-run { --game-accent: #4fb3ff; }
         #janggi { --game-accent: #e8b867; }
 
 
@@ -212,7 +213,7 @@
         .toss-head { margin-bottom: 40px; }
         .toss-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 900; color: #fff; margin-bottom: 12px; }
         .toss-head .desc { margin-bottom: 0; }
-        .toss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .toss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(300px, 40%), 1fr)); gap: 32px; }
         .toss-card {
             display: flex; flex-direction: column;
             background: rgba(20,20,24,0.72); border: 1px solid rgba(255,255,255,0.08);
@@ -224,6 +225,9 @@
             display: flex; align-items: center; justify-content: center; gap: 6%;
             background: radial-gradient(circle at 75% 20%, #ffe1c2 0%, #fff3ea 45%, #fde3d8 100%);
         }
+        .today-art.quiz-art { background: radial-gradient(circle at 75% 20%, #d6f0ff 0%, #eef8ff 45%, #d9ecfb 100%); }
+        .quiz-art .today-name { color: #1d3a5c; white-space: nowrap; font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
+        .today-art.quiz-art .today-icon { box-shadow: 0 14px 30px rgba(40,120,200,0.3); }
         .today-art .today-icon { width: 34%; height: auto; border-radius: 22%; box-shadow: 0 14px 30px rgba(214,80,40,0.3); }
         .today-name { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 900; color: #2b2b33; letter-spacing: -0.5px; }
         .toss-body { padding: 26px 26px 30px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
@@ -343,6 +347,7 @@
             <a href="#saloragi" data-i18n="soName">살오라기</a>
             <a href="#today-summary" data-i18n="tsName">오늘요약</a>
             <a href="#janggi" data-i18n="jgName">장기 100단</a>
+            <a href="#quiz-run" data-i18n="qrName">도전 퀴즈달리기</a>
         </div>
     </section>
 
@@ -501,6 +506,19 @@
                         <a class="btn" href="https://tossminiapp.com/d/monospark-janggi/launch" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
                     </div>
                 </article>
+                <article id="quiz-run" class="toss-card reveal">
+                    <div class="toss-art today-art quiz-art">
+                        <img class="today-icon" src="img/quiz-run-icon.png" alt="도전 퀴즈달리기 앱 아이콘" data-i18n-alt="qrAlt" width="298" height="298" loading="lazy">
+                        <div class="today-name" data-i18n="qrName">도전 퀴즈달리기</div>
+                    </div>
+                    <div class="toss-body">
+                        <h3 data-i18n="qrName">도전 퀴즈달리기</h3>
+                        <div class="tagline" data-i18n="qrTag">달리며 푸는 두뇌 훈련과 상식 퀴즈.</div>
+                        <p class="toss-desc" data-i18n="qrDesc">명화부터 상식까지, 달리면서 퀴즈를 풀고 장애물을 피해 보세요.</p>
+                        <div class="chips"><span>Toss Mini App</span><span>Quiz</span><span>Brain</span></div>
+                        <a class="btn" href="https://tossminiapp.com/d/monospark-damnthescreens/launch" target="_blank" rel="noopener" data-i18n="hbOpen">토스에서 바로 쓰기 →</a>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -567,6 +585,10 @@
                 tsAlt: "Today Summary app icon",
                 tsTag: "Your neighborhood and the news, at a glance.",
                 tsDesc: "Short summaries of today's local updates and news worth knowing.",
+                qrName: "Quiz Run Challenge",
+                qrAlt: "Quiz Run Challenge app icon",
+                qrTag: "Brain training and trivia, on the run.",
+                qrDesc: "From famous paintings to general knowledge: answer quizzes while you run and dodge the obstacles.",
                 contact: "We always welcome partnership proposals and feedback on our games.",
                 copied: "Email address copied!",
                 swAlt: "The two leads of Mayor's Crush in Sweet holding a heart",
@@ -612,6 +634,10 @@
                 tsAlt: "今日のまとめのアプリアイコン",
                 tsTag: "地元の情報とニュースをひと目で。",
                 tsDesc: "今日知っておきたい地域の話題とニュースを短くまとめてお届けします。",
+                qrName: "チャレンジ・クイズラン",
+                qrAlt: "チャレンジ・クイズランのアプリアイコン",
+                qrTag: "走りながら解く、脳トレと雑学クイズ。",
+                qrDesc: "名画から雑学まで、走りながらクイズに答えて障害物をよけよう。",
                 contact: "コラボのご提案やゲームへのご意見を、いつでもお待ちしています。",
                 copied: "メールアドレスをコピーしました！",
                 swAlt: "ハートを持つMayor's Crush in Sweetの二人の主人公",
