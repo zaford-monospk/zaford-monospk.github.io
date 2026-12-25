@@ -91,7 +91,7 @@
         .game {
             position: relative;
             width: 100%;
-            min-height: 88vh;
+            min-height: 70vh;
             display: flex;
             align-items: center;
             overflow: hidden;
@@ -115,7 +115,7 @@
 
         .game-inner {
             width: 100%;
-            padding: 100px 8vw;
+            padding: 80px 8vw;
             display: grid;
             grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
             gap: 6vw;
@@ -162,6 +162,7 @@
         #ash-crown { --game-accent: #ff5a3c; }
         #deadline-factory { --game-accent: #f2a03d; }
         #mayors-crush { --game-accent: #ff9ad5; }
+        #witch-pretties { --game-accent: #c58bff; }
         #toss-apps { --game-accent: #ffc97a; }
         #saloragi { --game-accent: #e83a3f; }
         #today-summary { --game-accent: #ff8a4c; }
@@ -170,7 +171,7 @@
 
 
         /* Mayor's Crush + Sweet side card */
-        .mc-inner { grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 3.5vw; align-items: center; padding-left: 5vw; padding-right: 5vw; }
+        .mc-inner { grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 3.5vw; align-items: center; padding: 30px 5vw; }
         .mc-main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 3vw; align-items: center; }
         .mc-main h2 { font-size: clamp(2rem, 3.2vw, 3.2rem); }
         .sweet-card {
@@ -209,6 +210,7 @@
         }
 
         /* Apps in Toss: one band, cards side by side */
+        .game.toss-row { min-height: 88vh; }
         .toss-inner { width: 100%; padding: 100px 8vw; }
         .toss-head { margin-bottom: 40px; }
         .toss-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 900; color: #fff; margin-bottom: 12px; }
@@ -314,7 +316,7 @@
             nav li.hide-sm { display: none; }
             .hero { padding: calc(var(--header-h) + 40px) 16px 50px; min-height: 0; }
             .game { min-height: 0; }
-            .game-inner { grid-template-columns: 1fr; padding: 70px 16px; gap: 34px; }
+            .game-inner { grid-template-columns: 1fr; padding: 56px 16px; gap: 28px; }
             .game.reverse .game-media { order: 0; }
             .mc-inner { grid-template-columns: 1fr; }
             .toss-inner { padding: 70px 16px; }
@@ -337,6 +339,7 @@
                 <li class="hide-sm"><a href="#ash-crown">Ash Crown</a></li>
                 <li class="hide-sm"><a href="#deadline-factory">Deadline Factory</a></li>
                 <li class="hide-sm"><a href="#mayors-crush">Mayor's Crush</a></li>
+                <li class="hide-sm"><a href="#witch-pretties" data-i18n="wpName">마녀 던전</a></li>
                 <li class="hide-sm"><a href="#toss-apps" data-i18n="tossHead">토스 미니앱</a></li>
                 <li class="hide-sm"><a href="#contact">Contact</a></li>
                 <li class="lang-menu"><a href="?lang=ko" data-lang="ko">KO</a><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ja" data-lang="ja">JA</a></li>
@@ -355,6 +358,7 @@
             <a href="#ash-crown">Ash Crown</a>
             <a href="#deadline-factory">Deadline Factory</a>
             <a href="#mayors-crush">Mayor's Crush</a>
+            <a href="#witch-pretties" data-i18n="wpName">마녀 던전</a>
             <a href="#saloragi" data-i18n="soName">살오라기</a>
             <a href="#today-summary" data-i18n="tsName">오늘요약</a>
             <a href="#janggi" data-i18n="jgName">장기 100단</a>
@@ -471,12 +475,37 @@
         </div>
     </section>
 
+    <!-- 04 Witch Pretties (마녀 던전) -->
+    <section id="witch-pretties" class="game reverse">
+        <div class="game-bg" style="background-image:url('img/witch-pretties-feature-ko.jpg')" data-wp-bg></div>
+        <div class="game-inner">
+            <div class="game-media reveal">
+                <img src="img/witch-pretties-feature-ko.jpg" data-wp-feature alt="마녀에게 빙의된 파티 네 명과 타이틀 로고" data-i18n-alt="wpAlt" width="1024" height="500" loading="lazy">
+            </div>
+            <div class="game-text reveal">
+                <div class="game-number">04 — CARD RPG · DUNGEON</div>
+                <h2 data-i18n="wpName">마녀 던전</h2>
+                <div class="tagline" data-i18n="wpTag">카드 속 영웅과 떠나는 던전 RPG.</div>
+                <p class="desc" data-i18n="wpDesc">
+                    카드에 봉인된 이세계의 영웅들이 초보 파티에 깃들었다.
+                    소환하고, 키우고, 던전의 끝에 잠든 그 녀석을 쓰러뜨리세요.
+                </p>
+                <div class="chips"><span>iOS</span><span>Card Collection</span><span>Auto Battle</span></div>
+                <div class="actions">
+                    <a class="store-badge" href="https://apps.apple.com/app/id6754624717" target="_blank" rel="noopener">
+                        <img src="img/badge-app-store-ko.svg" data-badge="app-store" alt="App Store에서 마녀 던전 받기" data-i18n-alt="wpAsBadge" width="130" height="40">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 04 앱인토스 미니앱: 토스 앱끼리 한 단을 가로로 나눠 씀 -->
     <section id="toss-apps" class="game toss-row">
         <div class="game-bg" style="background-image:url('img/janggi-feature.jpg')"></div>
         <div class="toss-inner">
             <div class="toss-head reveal">
-                <div class="game-number">04 — APPS IN TOSS</div>
+                <div class="game-number">05 — APPS IN TOSS</div>
                 <h2 data-i18n="tossHead">토스 미니앱</h2>
                 <p class="desc" data-i18n="tossLead">앱을 설치하지 않아도 토스에서 바로 쓸 수 있어요.</p>
             </div>
@@ -588,6 +617,11 @@
                 soDesc: "Tap an arrow and it slides out the way its head points. Read the right order and clear every arrow from the board.",
                 hbOpen: "Open in Toss →",
                 tossHead: "Toss Mini Apps",
+                wpName: "Witch Pretties",
+                wpAlt: "The possessed party of four and the title logo",
+                wpTag: "A dungeon RPG with heroes sealed in cards.",
+                wpDesc: "Heroes sealed inside cards have possessed a party of rookies. Summon them, raise them, and defeat what sleeps at the bottom of the dungeon.",
+                wpAsBadge: "Download Witch Pretties on the App Store",
                 tossLead: "No install needed: they run right inside the Toss app (Korea).",
                 jgName: "Janggi 100",
                 jgAlt: "Janggi 100 game board and rank-up screens",
@@ -637,6 +671,11 @@
                 soDesc: "矢印をタップすると、頭の向きへ抜けていきます。抜く順番を読んで、盤上の矢印をすべて取り除こう。",
                 hbOpen: "Tossで開く →",
                 tossHead: "Tossミニアプリ",
+                wpName: "Witch Pretties",
+                wpAlt: "魔女に憑依されたパーティー4人とタイトルロゴ",
+                wpTag: "カードの英雄と挑むダンジョンRPG。",
+                wpDesc: "カードに封印された異世界の英雄たちが、新米パーティーに宿った。召喚し、育て、ダンジョンの底に眠る「あいつ」を倒そう。",
+                wpAsBadge: "App StoreからWitch Prettiesをダウンロード",
                 tossLead: "インストール不要、Tossアプリ（韓国）からすぐに使えます。",
                 jgName: "チャンギ100段",
                 jgAlt: "チャンギ100段の対局画面と昇段画面",
@@ -680,6 +719,8 @@
             document.querySelectorAll('a[data-legal]').forEach(a => {
                 a.href = `${a.dataset.legal}?lang=${LANG === 'ko' ? 'kr' : 'en'}`;
             });
+            document.querySelectorAll('[data-wp-feature]').forEach(img => { img.src = `img/witch-pretties-feature-${LANG}.jpg`; });
+            document.querySelectorAll('[data-wp-bg]').forEach(el => { el.style.backgroundImage = `url('img/witch-pretties-feature-${LANG}.jpg')`; });
             document.querySelectorAll('img[data-sweet-title]').forEach(img => {
                 img.src = `img/mayors-crush-sweet-title-${LANG === 'ko' ? 'ko' : 'en'}.png`;
             });
